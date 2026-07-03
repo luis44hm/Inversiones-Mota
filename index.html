@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inversiones Mota - Tu confianza, nuestro impulso</title>
+    <style>
+        :root {
+            --azul-oscuro: #040d1a;
+            --azul-degrade: radial-gradient(circle at top, #0a1f3d 0%, #02070f 100%);
+            --dorado-principal: #d4af37;
+            --dorado-brillante: #f3e5ab;
+            --dorado-degrade: linear-gradient(135deg, #b38728 0%, #fbf5b7 50%, #916c16 100%);
+            --blanco: #ffffff;
+            --texto-gris: #a0aec0;
+            --glass-bg: rgba(10, 31, 61, 0.4);
+            --glass-border: rgba(212, 175, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--azul-degrade);
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(4, 13, 26, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 999;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--blanco);
+            font-weight: bold;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--texto-gris);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado-principal);
+        }
+
+        /* DROPDOWN SERVICIOS */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background: rgba(4, 13, 26, 0.95);
+            border: 1px solid var(--dorado-principal);
+            border-radius: 8px;
+            width: 260px;
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(5px);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--dorado-brillante);
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 180px 20px 100px;
+            background: linear-gradient(180deg, rgba(4,13,26,0.2) 0%, rgba(4,13,26,0.8) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .logo-svg-container {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 30px;
+            background: #030a14;
+            border-radius: 50%;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--dorado-principal);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        h1 span {
+            background: var(--dorado-degrade);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slogan {
+            font-size: 1.5rem;
+            color: var(--dorado-brillante);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            max-width: 850px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+        }
+
+        /* BOTONES */
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dorado-degrade);
+            color: #030c1a;
+            padding: 16px 40px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta.btn-secondary {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid var(--dorado-principal);
+            box-shadow: none;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* SECCIÓN SERVICIOS */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+        .section-title span {
+            background: var(--dorado-degrade);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 45px;
+        }
+
+        .card-servicio {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .card-servicio:hover {
+            transform: translateY(-5px);
+            border-color: var(--dorado-principal);
+            background: rgba(10, 31, 61, 0.7);
+        }
+
+        .card-servicio h3 {
+            color: var(--dorado-principal);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* DETALLES DE CARACTERÍSTICAS Y REQUISITOS */
+        .detalles-servicio {
+            background: rgba(4, 13, 26, 0.9);
+            border: 2px solid var(--dorado-principal);
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .detalles-servicio.activo {
+            display: block;
+        }
+
+        .detalles-servicio h4 {
+            color: var(--dorado-brillante);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .req-box {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--dorado-principal);
+        }
+
+        /* CALCULADORA */
+        .grid-calculadora {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            background: rgba(4,13,26,0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--texto-gris);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #030a14;
+            border: 1px solid var(--glass-border);
+            padding: 14px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .resultado-box {
+            background: rgba(212,175,55,0.05);
+            border: 1px dashed var(--dorado-principal);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .resultado-cuota {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dorado-brillante);
+            margin: 10px 0;
+        }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2,7,15,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #061324;
+            border: 2px solid var(--dorado-principal);
+            border-radius: 20px;
+            width: 95%;
+            max-width: 550px;
+            padding: 35px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-whatsapp { background: #25d366; color: black; margin-bottom: 10px; }
+        .btn-email { background: #0078d4; color: white; }
+
+        footer {
+            background: #02070f;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--texto-gris);
+        }
+    </style>
+</head>
+<body>
+
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="oroGlowGlobal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#b38728" />
+                <stop offset="50%" stop-color="#fbf5b7" />
+                <stop offset="100%" stop-color="#916c16" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">
+            <svg width="32" height="32" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="margin-right: 5px;">
+                <circle cx="100" cy="100" r="82" fill="none" stroke="url(#oroGlowGlobal)" stroke-width="8"/>
+                <path d="M 60,135 L 60,70 L 93,110 L 107,110 L 140,70 L 140,135" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 45,130 C 75,130 105,110 145,60" fill="none" stroke="url(#oroGlowGlobal)" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+            <span style="color:white;">Inversiones Mota</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li class="dropdown">
+                <a href="#servicios">Servicios ▾</a>
+                <div class="dropdown-menu">
+                    <a href="#servicios" onclick="mostrarDetalle('hipotecario')">Préstamos Hipotecarios</a>
+                    <a href="#servicios" onclick="mostrarDetalle('negocios')">Inversión en Negocios</a>
+                    <a href="#servicios" onclick="mostrarDetalle('express')">Empeño Express</a>
+                </div>
+            </li>
+            <li><a href="#calculadora">Calculadora</a></li>
+            <li><button onclick="toggleModal(true)" class="btn-cta" style="padding: 8px 20px; font-size: 0.9rem;">Solicitar</button></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="logo-svg-container">
+            <svg width="115" height="115" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="82" fill="none" stroke="url(#oroGlowGlobal)" stroke-width="8"/>
+                <path d="M 60,135 L 60,70 L 93,110 L 107,110 L 140,70 L 140,135" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 45,130 C 75,130 105,110 145,60" fill="none" stroke="url(#oroGlowGlobal)" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1><span>Inversiones Mota</span></h1>
+        <p class="slogan">Tu confianza, nuestro impulso</p>
+        <p class="intro-text">Soluciones financieras a tu medida de forma rápida, segura y transparente.</p>
+        <div class="cta-container">
+            <button onclick="toggleModal(true)" class="btn-cta">Solicitar Préstamo</button>
+            <a href="#calculadora" class="btn-cta btn-secondary">Calcular Cuota</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios" class="container">
+        <h2 class="section-title">Nuestros <span>Servicios</span></h2>
+        <p style="text-align: center; margin-top: -30px; margin-bottom: 40px; color: var(--texto-gris);">Haz clic en cualquier tarjeta para ver sus funciones y requisitos específicos.</p>
+        
+        <div class="grid-servicios">
+            <div class="card-servicio" onclick="mostrarDetalle('hipotecario')">
+                <h3>Préstamos Hipotecarios</h3>
+                <p>Usa tu propiedad o inmueble como garantía para conseguir la mayor liquidez del mercado.</p>
+                <span style="color: var(--dorado-principal); font-size: 0.9rem; display:block; margin-top:15px;">Ver Requisitos ➔</span>
+            </div>
+            <div class="card-servicio" onclick="mostrarDetalle('negocios')">
+                <h3>Inversión en Negocios</h3>
+                <p>Financiamiento y capital inteligente diseñado para expandir tus pymes o proyectos comerciales.</p>
+                <span style="color: var(--dorado-principal); font-size: 0.9rem; display:block; margin-top:15px;">Ver Requisitos ➔</span>
+            </div>
+            <div class="card-servicio" onclick="mostrarDetalle('express')">
+                <h3>Empeño Express</h3>
+                <p>Consigue dinero en efectivo el mismo día respaldado de forma segura por tus vehículos o activos.</p>
+                <span style="color: var(--dorado-principal); font-size: 0.9rem; display:block; margin-top:15px;">Ver Requisitos ➔</span>
+            </div>
+        </div>
+
+        <!-- CONTENEDORES DE DETALLES -->
+        <div id="detalle-hipotecario" class="detalles-servicio">
+            <h4>Préstamos Hipotecarios - Función y Detalles</h4>
+            <p>Este producto te permite adquirir capital sustancial utilizando una propiedad (casa, apartamento, terreno o local comercial) debidamente registrada como garantía, manteniendo el uso y disfrute de tu inmueble.</p>
+            <div class="req-grid">
+                <div class="req-box"><strong>Requisito 1:</strong> Título de propiedad original libre de cargas y gravámenes.</div>
+                <div class="req-box"><strong>Requisito 2:</strong> Certificación de estado jurídico del inmueble vigente.</div>
+                <div class="req-box"><strong>Requisito 3:</strong> Cédula de identidad del propietario y tasación oficial de la propiedad.</div>
+            </div>
+        </div>
+
+        <div id="detalle-negocios" class="detalles-servicio">
+            <h4>Inversión en Negocios - Función y Detalles</h4>
+            <p>Creado exclusivamente para comerciantes y emprendedores que necesitan inyectar flujo de caja para compra de inventario, maquinarias o planes de expansión comercial a corto y mediano plazo.</p>
+            <div class="req-grid">
+                <div class="req-box"><strong>Requisito 1:</strong> Registro Mercantil o documentos constitutivos del negocio (si aplica).</div>
+                <div class="req-box"><strong>Requisito 2:</strong> Últimos 3 a 6 estados de cuenta bancarios de la empresa o negocio.</div>
+                <div class="req-box"><strong>Requisito 3:</strong> Comprobantes de compras/ventas recurrentes o facturas de proveedores.</div>
+            </div>
+        </div>
+
+        <div id="detalle-express" class="detalles-servicio">
+            <h4>Empeño Express - Función y Detalles</h4>
+            <p>La vía más rápida para resolver imprevistos económicos inmediatos empeñando vehículos u otros bienes muebles de alto valor con una evaluación transparente y desembolso en tiempo récord.</p>
+            <div class="req-grid">
+                <div class="req-box"><strong>Requisito 1:</strong> Matrícula original del vehículo a nombre del solicitante.</div>
+                <div class="req-box"><strong>Requisito 2:</strong> Vehículo en buen estado físico y mecánico para inspección física.</div>
+                <div class="req-box"><strong>Requisito 3:</strong> Seguro vigente y copia de la Cédula de identidad del dueño.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section id="calculadora" class="container">
+        <h2 class="section-title">Calculadora <span>Financiera</span></h2>
+        <div class="grid-calculadora">
+            <div>
+                <div class="form-group">
+                    <label>Monto a Solicitar ($)</label>
+                    <input type="number" id="monto" value="100000" oninput="calcularPrestamo()">
+                </div>
+                <div class="form-group">
+                    <label>Tasa de Interés Anual (%)</label>
+                    <input type="number" id="tasa" value="12" oninput="calcularPrestamo()">
+                </div>
+                <div class="form-group">
+                    <label>Plazo (Meses)</label>
+                    <select id="plazo" onchange="calcularPrestamo()">
+                        <option value="12">12 Meses</option>
+                        <option value="24">24 Meses</option>
+                        <option value="36" selected>36 Meses</option>
+                        <option value="48">48 Meses</option>
+                    </select>
+                </div>
+            </div>
+            <div class="resultado-box">
+                <h3>Tu Cuota Mensual Estimada</h3>
+                <div class="resultado-cuota" id="cuotaFinal">$3,321.43</div>
+                <p style="color: var(--texto-gris);">Tasas competitivas calculadas al instante.</p>
+                <button onclick="toggleModal(true)" class="btn-cta" style="margin-top: 20px; width: 100%;">Aplicar Ahora</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE SOLICITUD -->
+    <div id="solicitudModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="toggleModal(false)">×</button>
+            <h2 style="color: var(--dorado-principal); margin-bottom: 20px; text-align: center; text-transform: uppercase;">Nueva Solicitud</h2>
+            <form id="formCredito">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="formNombre" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Cédula o Identificación</label>
+                    <input type="text" id="formCedula" required placeholder="001-0000000-0">
+                </div>
+                <div class="form-group">
+                    <label>¿Dónde Trabaja? (Empresa / Negocio)</label>
+                    <input type="text" id="formTrabajo" required placeholder="Lugar de empleo actual">
+                </div>
+                <div class="form-group">
+                    <label>Número de Teléfono</label>
+                    <input type="tel" id="formTelefono" required placeholder="Ej: 809-555-5555">
+                </div>
+                <div class="form-group">
+                    <label>Monto a Solicitar ($)</label>
+                    <input type="number" id="formMonto" required placeholder="Monto total">
+                </div>
+                
+                <p style="color:var(--texto-gris); font-size:0.85rem; margin-bottom:10px; text-align:center;">Elige por qué vía prefieres tramitar tu solicitud:</p>
+                <button type="button" onclick="enviarPorWhatsApp()" class="btn-submit btn-whatsapp"><b>Enviar por WhatsApp</b></button>
+                <button type="button" onclick="enviarPorCorreo()" class="btn-submit btn-email"><b>Enviar por Correo Electrónico</b></button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Inversiones Mota. Todos los derechos reservados. Tu confianza, nuestro impulso.</p>
+    </footer>
+
+    <script>
+        function mostrarDetalle(idServicio) {
+            document.querySelectorAll('.detalles-servicio').forEach(elemento => {
+                elemento.classList.remove('activo');
+            });
+            const objetivo = document.getElementById('detalle-' + idServicio);
+            if(objetivo) {
+                objetivo.classList.add('activo');
+                objetivo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function toggleModal(show) {
+            const modal = document.getElementById('solicitudModal');
+            if(show) modal.classList.add('active');
+            else modal.classList.remove('active');
+        }
+
+        function calcularPrestamo() {
+            const monto = parseFloat(document.getElementById('monto').value) || 0;
+            const tasaAnual = parseFloat(document.getElementById('tasa').value) || 0;
+            const plazo = parseInt(document.getElementById('plazo').value) || 12;
+
+            const tasaMensual = (tasaAnual / 100) / 12;
+            let cuota = 0;
+            if (tasaMensual > 0) {
+                cuota = (monto * tasaMensual) / (1 - Math.pow(1 + tasaMensual, -plazo));
+            } else {
+                cuota = monto / plazo;
+            }
+            document.getElementById('cuotaFinal').innerText = '$' + cuota.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function enviarPorWhatsApp() {
+            const nombre = document.getElementById('formNombre').value;
+            const cedula = document.getElementById('formCedula').value;
+            const trabajo = document.getElementById('formTrabajo').value;
+            const telefono = document.getElementById('formTelefono').value;
+            const monto = document.getElementById('formMonto').value;
+
+            if(!nombre || !cedula || !trabajo || !telefono || !monto) {
+                alert("Por favor, rellene todos los campos antes de enviar.");
+                return;
+            }
+
+            const textoMensaje = `*NUEVA SOLICITUD DE CRÉDITO - INVERSIONES MOTA*%0A%0A` +
+                                 `• *Nombre:* ${nombre}%0A` +
+                                 `• *Cédula:* ${cedula}%0A` +
+                                 `• *Lugar de trabajo:* ${trabajo}%0A` +
+                                 `• *Teléfono:* ${telefono}%0A` +
+                                 `• *Monto solicitado:* $${parseInt(monto).toLocaleString()}`;
+
+            const urlWhatsApp = `https://wa.me/18295274849?text=${textoMensaje}`;
+            window.open(urlWhatsApp, '_blank');
+            toggleModal(false);
+        }
+
+        function enviarPorCorreo() {
+            const nombre = document.getElementById('formNombre').value;
+            const cedula = document.getElementById('formCedula').value;
+            const trabajo = document.getElementById('formTrabajo').value;
+            const telefono = document.getElementById('formTelefono').value;
+            const monto = document.getElementById('formMonto').value;
+
+            if(!nombre || !cedula || !trabajo || !telefono || !monto) {
+                alert("Por favor, rellene todos los campos antes de enviar.");
+                return;
+            }
+
+            const asunto = `Solicitud de Prestamo - ${nombre}`;
+            const cuerpoCorreo = `Nueva Solicitud de Crédito Recibida:\n\n` +
+                                 `Nombre Completo: ${nombre}\n` +
+                                 `Cédula: ${cedula}\n` +
+                                 `Lugar de Trabajo: ${trabajo}\n` +
+                                 `Número de Teléfono: ${telefono}\n` +
+                                 `Monto Solicitado: $${parseInt(monto).toLocaleString()}\n`;
+
+            const urlMailto = `mailto:inversionesmotahm@outlook.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpoCorreo)}`;
+            window.location.href = urlMailto;
+            toggleModal(false);
+        }
+    </script>
+</body>
+</html>
